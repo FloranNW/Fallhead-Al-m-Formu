@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FALLHEAD - Ekip Alım Formu</title>
+<style>
+    :root {
+        --bg-color: #0d0914;
+        --card-bg: rgba(23, 16, 38, 0.9);
+        --neon-purple: #9d4edd;
+        --neon-cyan: #00f0ff;
+        --neon-green: #00ff88;
+        --neon-red: #ff4d4d;
+        --text-color: #ffffff;
+        --input-bg: #150d2a;
+        --input-border: #3c2a63;
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        background-color: var(--bg-color);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        color: var(--text-color);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding: 40px 20px;
+    }
+
+    .form-container {
+        position: relative;
+        background: var(--card-bg);
+        padding: 40px;
+        border-radius: 16px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8);
+        backdrop-filter: blur(12px);
+        max-width: 850px;
+        width: 100%;
+        border: 1px solid rgba(157, 78, 221, 0.2);
+    }
+
+    .form-container::before,
+    .form-container::after {
+        content: '';
+        position: absolute;
+        top: 5%;
+        height: 90%;
+        width: 4px;
+        background: linear-gradient(180deg, var(--neon-purple), var(--neon-cyan));
+        border-radius: 4px;
+        box-shadow: 0 0 15px var(--neon-purple), 0 0 25px var(--neon-cyan);
+    }
+
+    .form-container::before { left: -2px; }
+    .form-container::after { right: -2px; }
+
+    .header-banner {
+        text-align: center;
+        margin-bottom: 25px;
+        border-bottom: 1px solid var(--input-border);
+        padding-bottom: 15px;
+    }
+
+    .header-banner h1 {
+        color: var(--neon-purple);
+        letter-spacing: 2px;
+        font-size: 1.8rem;
+        text-shadow: 0 0 12px rgba(157, 78, 221, 0.6);
+        text-transform: uppercase;
+    }
+
+    .header-banner h2 {
+        color: var(--neon-cyan);
+        font-size: 1.2rem;
+        margin-top: 5px;
+        letter-spacing: 1px;
+    }
+
+    .header-banner p {
+        color: #b8b0cf;
+        font-size: 0.9rem;
+        margin-top: 10px;
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        position: relative;
+    }
+
+    .form-group.full-width {
+        grid-column: span 2;
+    }
+
+    label {
+        font-size: 0.9rem;
+        margin-bottom: 8px;
+        color: #dcd6f7;
+        font-weight: 500;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+        width: 100%;
+        padding: 12px 14px;
+        border-radius: 8px;
+        border: 1px solid var(--input-border);
+        background-color: var(--input-bg);
+        color: #fff;
+        font-size: 0.95rem;
+        outline: none;
+        transition: border-color 0.3s, box-shadow 0.3s;
+        font-family: inherit;
+    }
+
+    input:focus, select:focus, textarea:focus {
+        border-color: var(--neon-purple);
+        box-shadow: 0 0 10px rgba(157, 78, 221, 0.4);
+    }
+
+    .form-group.success input,
+    .form-group.success select,
+    .form-group.success textarea {
+        border-color: var(--neon-green);
+    }
+
+    .form-group.error input,
+    .form-group.error select,
+    .form-group.error textarea {
+        border-color: var(--neon-red);
+    }
+
+    .error-text {
+        font-size: 0.8rem;
+        color: var(--neon-red);
+        margin-top: 5px;
+        min-height: 16px;
+    }
+
+    .notes-box {
+        background: rgba(21, 13, 42, 0.6);
+        border: 1px dashed var(--input-border);
+        border-radius: 8px;
+        padding: 15px;
+        margin-bottom: 20px;
+        font-size: 0.85rem;
+        color: #b8b0cf;
+    }
+
+    .notes-box h4 {
+        color: var(--neon-cyan);
+        margin-bottom: 8px;
+    }
+
+    .notes-box ul {
+        list-style: none;
+        padding-left: 5px;
+    }
+
+    .notes-box ul li {
+        margin-bottom: 5px;
+        position: relative;
+        padding-left: 15px;
+    }
+
+    .notes-box ul li::before {
+        content: "•";
+        color: var(--neon-purple);
+        font-weight: bold;
+        position: absolute;
+        left: 0;
+    }
+
+    .btn-submit {
+        width: 100%;
+        padding: 14px;
+        border: none;
+        border-radius: 8px;
+        background: linear-gradient(135deg, var(--neon-purple), #5a189a);
+        color: #fff;
+        font-weight: bold;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: transform 0.2s, box-shadow 0.2s;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .btn-submit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(157, 78, 221, 0.5);
+    }
+
+    .spinner {
+        display: none;
+        width: 18px;
+        height: 18px;
+        border: 3px solid rgba(255, 255, 255, 0.3);
+        border-radius: 50%;
+        border-top-color: #fff;
+        animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+        to { transform: rotate(360deg); }
+    }
+
+    .alert-box {
+        margin-top: 15px;
+        padding: 12px;
+        border-radius: 8px;
+        text-align: center;
+        font-size: 0.95rem;
+        display: none;
+    }
+
+    .alert-box.success {
+        background: rgba(0, 255, 136, 0.15);
+        border: 1px solid var(--neon-green);
+        color: var(--neon-green);
+    }
+
+    .alert-box.error {
+        background: rgba(255, 77, 77, 0.15);
+        border: 1px solid var(--neon-red);
+        color: var(--neon-red);
+    }
+
+    @media (max-width: 600px) {
+        .form-grid {
+            grid-template-columns: 1fr;
+        }
+        .form-group.full-width {
+            grid-column: span 1;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="form-container">
+    <div class="header-banner">
+        <h1>✦ FALLHEAD ✦</h1>
+        <h2>EKİP ALIM FORMU</h2>
+        <p>FALLHEAD ekibi büyüyor! Ekibimize katılmak için aşağıdaki formu eksiksiz doldurabilirsin.</p>
+    </div>
+
+    <div class="notes-box">
+        <h4>Önemli Notlar:</h4>
+        <ul>
+            <li>Ekipte yer almak aktiflik ve sorumluluk gerektirir.</li>
+            <li>Seste aktiflik ve iletişim kriterlerimiz arasındadır.</li>
+            <li>Başvurular yetkililerimiz tarafından değerlendirilecektir.</li>
+        </ul>
+    </div>
+
+    <form id="ekipFormu" novalidate>
+        <div class="form-grid">
+            
+            <!-- Adın -->
+            <div class="form-group">
+                <label for="adin">Adın *</label>
+                <input id="adin" type="text" placeholder="Adınızı giriniz">
+                <span class="error-text"></span>
+            </div>
+
+            <!-- Yaşın -->
+            <div class="form-group">
+                <label for="yasin">Yaşın *</label>
+                <input id="yasin" type="number" min="10" max="99" placeholder="Örn: 17">
+                <span class="error-text"></span>
+            </div>
+
+            <!-- Oyun Adın -->
+            <div class="form-group">
+                <label for="oyunAdin">Oyun Adın (IGN) *</label>
+                <input id="oyunAdin" type="text" placeholder="Oyun içi nickiniz">
+                <span class="error-text"></span>
+            </div>
+
+            <!-- Mouse -->
+            <div class="form-group">
+                <label for="mouse">Mouse Modelin *</label>
+                <input id="mouse" type="text" placeholder="Örn: Logitech G Pro, Razer Deathadder">
+                <span class="error-text"></span>
+            </div>
+
+            <!-- Mikrofonun Var mı -->
+            <div class="form-group">
+                <label for="mikrofon">Mikrofonun Var mı? *</label>
+                <select id="mikrofon">
+                    <option value="">Seçiniz</option>
+                    <option value="Var">Var</option>
+                    <option value="Yok">Yok</option>
+                </select>
+                <span class="error-text"></span>
+            </div>
+
+            <!-- Seste Aktif Olacak Mısın -->
+            <div class="form-group">
+                <label for="sesteAktiflik">Seste Aktif Olacak Mısın? *</label>
+                <select id="sesteAktiflik">
+                    <option value="">Seçiniz</option>
+                    <option value="Evet">Evet</option>
+                    <option value="Hayır">Hayır</option>
+                    <option value="Kısmen">Kısmen</option>
+                </select>
+                <span class="error-text"></span>
+            </div>
+
+            <!-- Vs Gelebilir misin -->
+            <div class="form-group">
+                <label for="vsGelebilirmisin">Vs Gelebilir Misin? *</label>
+                <select id="vsGelebilirmisin">
+                    <option value="">Seçiniz</option>
+                    <option value="Evet">Evet</option>
+                    <option value="Hayır">Hayır</option>
+                </select>
+                <span class="error-text"></span>
+            </div>
+
+            <!-- Günde Ne Kadar Oynuyorsun -->
+            <div class="form-group">
+                <label for="gunlukOynama">Günde Ne Kadar Oynuyorsun? *</label>
+                <input id="gunlukOynama" type="text" placeholder="Örn: 3-5 saat">
+                <span class="error-text"></span>
+            </div>
+
+            <!-- Servet -->
+            <div class="form-group full-width">
+                <label for="servet">Servet Durumun / Eşyaların *</label>
+                <input id="servet" type="text" placeholder="Oyun içi servetiniz, setleriniz veya birikimleriniz">
+                <span class="error-text"></span>
+            </div>
+
+            <!-- Gönder Butonu -->
+            <div class="form-group full-width">
+                <button type="submit" class="btn-submit" id="submitBtn">
+                    <div class="spinner" id="spinner"></div>
+                    <span id="btnText">Başvuruyu Gönder</span>
+                </button>
+            </div>
+
+        </div>
+    </form>
+
+    <div id="alertBox" class="alert-box"></div>
+</div>
+
+<script>
+// ================================================================
+// Discord Webhook linkinizi aşağıdaki tırnak işaretlerinin arasına yapıştırın! (Satır 244)
+// ================================================================
+const DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1542832571451314226/221gC3Zu9KXB2NhAm_3mGoVLdj8nRJ0Mja5Uqr0gjyfrzyQNYW7TfyAORNfXITe7roTl";
+
+document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('ekipFormu');
+
+    function showError(element, message) {
+        const parent = element.closest('.form-group');
+        parent.classList.add('error');
+        parent.classList.remove('success');
+        const errorSpan = parent.querySelector('.error-text');
+        if (errorSpan) errorSpan.textContent = message;
+    }
+
+    function showSuccess(element) {
+        const parent = element.closest('.form-group');
+        parent.classList.remove('error');
+        parent.classList.add('success');
+        const errorSpan = parent.querySelector('.error-text');
+        if (errorSpan) errorSpan.textContent = '';
+    }
+
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        let isValid = true;
+
+        const adin = document.getElementById('adin');
+        if (adin.value.trim().length < 2) {
+            showError(adin, 'Lütfen adınızı giriniz.');
+            isValid = false;
+        } else { showSuccess(adin); }
+
+        const yasin = document.getElementById('yasin');
+        if (yasin.value === '' || yasin.value < 10 || yasin.value > 99) {
+            showError(yasin, 'Geçerli bir yaş giriniz.');
+            isValid = false;
+        } else { showSuccess(yasin); }
+
+        const oyunAdin = document.getElementById('oyunAdin');
+        if (oyunAdin.value.trim() === '') {
+            showError(oyunAdin, 'Oyun içi adınızı giriniz.');
+            isValid = false;
+        } else { showSuccess(oyunAdin); }
+
+        const mouse = document.getElementById('mouse');
+        if (mouse.value.trim() === '') {
+            showError(mouse, 'Mouse modelinizi belirtiniz.');
+            isValid = false;
+        } else { showSuccess(mouse); }
+
+        ['mikrofon', 'sesteAktiflik', 'vsGelebilirmisin'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el.value === '') {
+                showError(el, 'Lütfen bir seçim yapınız.');
+                isValid = false;
+            } else { showSuccess(el); }
+        });
+
+        const gunlukOynama = document.getElementById('gunlukOynama');
+        if (gunlukOynama.value.trim() === '') {
+            showError(gunlukOynama, 'Günlük oynama sürenizi belirtiniz.');
+            isValid = false;
+        } else { showSuccess(gunlukOynama); }
+
+        const servet = document.getElementById('servet');
+        if (servet.value.trim() === '') {
+            showError(servet, 'Servet durumunuzu belirtiniz.');
+            isValid = false;
+        } else { showSuccess(servet); }
+
+        const alertBox = document.getElementById('alertBox');
+
+        if (isValid) {
+            const submitBtn = document.getElementById('submitBtn');
+            const spinner = document.getElementById('spinner');
+            const btnText = document.getElementById('btnText');
+
+            submitBtn.disabled = true;
+            spinner.style.display = 'block';
+            btnText.textContent = 'Gönderiliyor...';
+
+            const payload = {
+                embeds: [{
+                    title: "✦ FALLHEAD - YENİ EKİP BAŞVURUSU ✦",
+                    color: 10309085,
+                    fields: [
+                        { name: "👤 Adı", value: adin.value, inline: true },
+                        { name: "🎂 Yaşı", value: yasin.value, inline: true },
+                        { name: "🎮 Oyun Adı", value: oyunAdin.value, inline: true },
+                        { name: "🖱️ Mouse", value: mouse.value, inline: true },
+                        { name: "🎙️ Mikrofon Var mı?", value: document.getElementById('mikrofon').value, inline: true },
+                        { name: "🔊 Seste Aktif Olacak mı?", value: document.getElementById('sesteAktiflik').value, inline: true },
+                        { name: "⚔️ Vs Gelebilir mi?", value: document.getElementById('vsGelebilirmisin').value, inline: true },
+                        { name: "⏰ Günlük Oynama Süresi", value: gunlukOynama.value, inline: true },
+                        { name: "💰 Servet", value: servet.value, inline: false }
+                    ],
+                    footer: { text: "FALLHEAD Ekip Alım Sistemi" },
+                    timestamp: new Date()
+                }]
+            };
+
+            fetch(DISCORD_WEBHOOK_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            })
+            .then(response => {
+                submitBtn.disabled = false;
+                spinner.style.display = 'none';
+                btnText.textContent = 'Başvuruyu Gönder';
+
+                if (response.ok) {
+                    alertBox.className = 'alert-box success';
+                    alertBox.textContent = 'Başvurunuz başarıyla ekibe iletildi!';
+                    alertBox.style.display = 'block';
+                    form.reset();
+                    document.querySelectorAll('.form-group').forEach(el => el.classList.remove('success'));
+                } else {
+                    throw new Error('Gönderim hatası');
+                }
+            })
+            .catch(error => {
+                submitBtn.disabled = false;
+                spinner.style.display = 'none';
+                btnText.textContent = 'Başvuruyu Gönder';
+                alertBox.className = 'alert-box error';
+                alertBox.textContent = 'Bir hata oluştu. Lütfen Webhook URL bağlantınızı kontrol edin.';
+                alertBox.style.display = 'block';
+            });
+        } else {
+            alertBox.className = 'alert-box error';
+            alertBox.textContent = 'Lütfen formdaki eksik alanları doldurunuz.';
+            alertBox.style.display = 'block';
+        }
+    });
+});
+</script>
+
+</body>
+</html>
